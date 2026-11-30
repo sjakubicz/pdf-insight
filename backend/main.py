@@ -20,11 +20,12 @@ app.add_middleware(
     allow_headers=['Content-Type'],
 )
 
-# Sprawdzenia uruchamiane przed każdą analizą.
-request_limits = [Depends(enforce_body_size), Depends(enforce_rate_limit)]
 
-
-@app.post('/analyze', dependencies=request_limits)
+@app.post(
+    '/analyze',
+    # Sprawdzenia uruchamiane przed każdą analizą.
+    dependencies=[Depends(enforce_body_size), Depends(enforce_rate_limit)],
+)
 async def analyze(request: AnalyzeRequest) -> AnalysisResult:
     # FastAPI samo sprawdza wejście (AnalyzeRequest) i wyjście (AnalysisResult).
     try:

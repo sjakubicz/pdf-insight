@@ -5,7 +5,7 @@ import { z } from 'zod';
 // Data w formacie ISO 8601, np. "2026-09-01".
 const isoDate = z.iso.date();
 
-export const DOCUMENT_TYPES = ['faktura', 'umowa', 'oferta', 'raport', 'inne'] as const;
+const DOCUMENT_TYPES = ['faktura', 'umowa', 'oferta', 'raport', 'inne'] as const;
 
 export const analysisSchema = z.object({
     document: z.object({

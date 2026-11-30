@@ -20,7 +20,6 @@
     "result.download": "Pobierz plik JSON",
     "result.analyzeAnother": "Analizuj inny plik",
     "result.notInDocument": "Brak w dokumencie",
-    "document.info": "Informacje o dokumencie",
     "document.untitled": "Dokument bez tytułu",
     "document.type": "Typ: {type}",
     "document.language": "Język: {language}",

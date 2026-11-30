@@ -10,7 +10,7 @@ interface ResultSectionProps {
 }
 
 export const ResultSection: FC<ResultSectionProps> = ({ titleId, children }) => (
-    <Card.Root minWidth="0">
+    <Card.Root>
         <Card.Header>
             <Heading as="h2" size="md">
                 <FormattedMessage id={titleId} />

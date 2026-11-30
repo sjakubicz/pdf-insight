@@ -7,7 +7,7 @@ import { UserFacingError } from './userFacingError';
 // Mniej tekstu niż tyle znaków = PDF to najpewniej skan (obrazek bez warstwy tekstowej).
 const MIN_TEXT_CHARACTERS = 20;
 
-export interface ExtractedPdf {
+interface ExtractedPdf {
     text: string;
     pages: number;
 }

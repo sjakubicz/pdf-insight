@@ -18,24 +18,17 @@ interface AnalysisPageProps {
 export const AnalysisPage: FC<AnalysisPageProps> = ({ locale, onLocaleChange }) => {
     const { state, analyzeFile, startOver } = useDocumentAnalysis();
 
-    // "void" = świadomie nie czekamy tu na wynik; hook sam zmieni stan aplikacji.
-    const analyzeFileInBackground = (file: File): void => {
-        void analyzeFile(file);
-    };
-
     return (
         <Container maxW="4xl" py="8">
             <Stack gap="6">
                 <AppHeader locale={locale} onLocaleChange={onLocaleChange} />
                 <main>
-                    {state.status === 'empty' && (
-                        <FileDropzone onFileSelected={analyzeFileInBackground} />
-                    )}
+                    {state.status === 'empty' && <FileDropzone onFileSelected={analyzeFile} />}
                     {state.status === 'loading' && <LoadingState stepId={state.stepId} />}
                     {state.status === 'error' && (
                         <ErrorState
                             state={state}
-                            onRetry={analyzeFileInBackground}
+                            onRetry={analyzeFile}
                             onChooseAnotherFile={startOver}
                         />
                     )}

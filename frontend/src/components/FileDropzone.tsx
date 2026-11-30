@@ -20,7 +20,7 @@ export const FileDropzone: FC<FileDropzoneProps> = ({ onFileSelected }) => (
         }}
     >
         <FileUpload.HiddenInput />
-        <FileUpload.Dropzone width="full" minHeight="48">
+        <FileUpload.Dropzone width="full">
             <FileUpload.DropzoneContent>
                 <Text fontWeight="semibold">
                     <FormattedMessage id="upload.title" />

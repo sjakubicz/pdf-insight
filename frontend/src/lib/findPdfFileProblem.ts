@@ -1,7 +1,7 @@
 // Sprawdzenie pliku przed odczytem (F-01): tylko PDF, maksymalnie 10 MB.
 import type { MessageId } from '../i18n/locales';
 
-export const MAX_PDF_SIZE_BYTES = 10 * 1024 * 1024;
+const MAX_PDF_SIZE_BYTES = 10 * 1024 * 1024;
 
 // Zwraca identyfikator komunikatu o problemie albo null, gdy plik jest w porządku.
 export const findPdfFileProblem = (file: File): MessageId | null => {

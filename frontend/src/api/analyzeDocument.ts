@@ -9,7 +9,7 @@ const REQUEST_TIMEOUT_MS = 40_000;
 // Serwer i tak analizuje tylko początek, więc nie wysyłamy setek stron tekstu.
 const MAX_TEXT_CHARACTERS_TO_SEND = 100_000;
 
-export interface AnalyzeRequest {
+interface AnalyzeRequest {
     fileName: string;
     pages: number;
     text: string;
