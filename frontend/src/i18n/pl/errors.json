@@ -15,5 +15,6 @@
     "error.aiUnavailable": "Usługa AI jest chwilowo przeciążona. Spróbuj ponownie za minutę.",
     "error.server": "Serwer analizy zwrócił błąd. Spróbuj ponownie.",
     "error.invalidResult": "Wynik analizy ma niepoprawny format. Spróbuj ponownie.",
-    "error.unexpected": "Coś poszło nie tak. Spróbuj ponownie."
+    "error.unexpected": "Coś poszło nie tak. Spróbuj ponownie.",
+    "error.timeout": "Analiza trwa zbyt długo. Spróbuj ponownie."
 }

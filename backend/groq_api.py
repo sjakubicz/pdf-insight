@@ -1,11 +1,15 @@
 # Wysyłanie zapytań HTTP do Groq (API zgodne z OpenAI) i wybór wolnego modelu.
+import asyncio
+
 import httpx
 
 from prompt import Message
 from settings import settings
 
 RATE_LIMITED_STATUS = 429
-LLM_TIMEOUT_SECONDS = 25
+# Twardy limit na całe jedno zapytanie do AI. Analiza robi max 2 próby,
+# więc 2 x 12 s mieści się w wymaganych 30 s (zwykle odpowiedź trwa 2-4 s).
+LLM_TIMEOUT_SECONDS = 12
 
 
 class LlmUnavailableError(Exception):
@@ -25,13 +29,13 @@ async def post_to_groq(model: str, messages: list[Message]) -> httpx.Response:
     }
     headers = {'Authorization': f'Bearer {settings.groq_api_key}'}
     try:
-        async with httpx.AsyncClient(
-            timeout=LLM_TIMEOUT_SECONDS
-        ) as http_client:
-            return await http_client.post(
-                settings.groq_api_url, json=request_body, headers=headers
-            )
-    except httpx.HTTPError as error:
+        # asyncio.timeout liczy cały czas zapytania (httpx liczy osobno fazy).
+        async with asyncio.timeout(LLM_TIMEOUT_SECONDS):
+            async with httpx.AsyncClient() as http_client:
+                return await http_client.post(
+                    settings.groq_api_url, json=request_body, headers=headers
+                )
+    except (httpx.HTTPError, TimeoutError) as error:
         raise LlmUnavailableError('Brak połączenia z API AI') from error
 
 

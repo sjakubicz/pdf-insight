@@ -4,8 +4,9 @@ import { UserFacingError } from '../lib/userFacingError';
 import { messageIdForStatus } from './apiErrorMessages';
 import { toAnalyzeUrl } from './analyzeUrl';
 
-// Backend robi do 2 prób po max 25 s, więc czekamy trochę dłużej niż jedna próba.
-const REQUEST_TIMEOUT_MS = 40_000;
+// Wymóg z briefu: wynik w mniej niż 30 s. Backend kończy w tym czasie
+// (max 2 próby po 12 s), a gdyby nie zdążył, pokazujemy błąd z ponowieniem.
+const REQUEST_TIMEOUT_MS = 30_000;
 // Serwer i tak analizuje tylko początek, więc nie wysyłamy setek stron tekstu.
 const MAX_TEXT_CHARACTERS_TO_SEND = 100_000;
 
@@ -25,8 +26,10 @@ const sendToApi = async (request: AnalyzeRequest): Promise<Response> => {
             body: JSON.stringify(limitedRequest),
             signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         });
-    } catch {
-        throw new UserFacingError('error.network');
+    } catch (error) {
+        // TimeoutError = serwer nie zdążył w 30 s; każdy inny błąd = brak połączenia.
+        const timedOut = error instanceof DOMException && error.name === 'TimeoutError';
+        throw new UserFacingError(timedOut ? 'error.timeout' : 'error.network');
     }
 };
 

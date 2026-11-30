@@ -15,5 +15,6 @@
     "error.aiUnavailable": "The AI service is temporarily overloaded. Try again in a minute.",
     "error.server": "The analysis server returned an error. Try again.",
     "error.invalidResult": "The analysis result has an invalid format. Try again.",
-    "error.unexpected": "Something went wrong. Try again."
+    "error.unexpected": "Something went wrong. Try again.",
+    "error.timeout": "The analysis is taking too long. Try again."
 }
