@@ -11,23 +11,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "pytest>=9.2.0",
-    "ruff>=0.17.6",
     "uvicorn>=0.38.0",
 ]
-
-[tool.ruff]
-line-length = 100
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
 
 # Vercel: aplikacja FastAPI to zmienna "app" w pliku main.py.
 [tool.vercel]
 entrypoint = "main:app"
-
-# Pylance/pyright (sprawdzanie typów w VS Code), gdy otwarty jest sam katalog backend.
-[tool.pyright]
-venvPath = "."
-venv = ".venv"
-pythonVersion = "3.12"
