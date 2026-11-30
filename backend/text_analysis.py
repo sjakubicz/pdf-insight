@@ -1,12 +1,11 @@
-# Logika analizy: pytamy AI, sprawdzamy odpowiedź, a gdy jest zła, robimy 1
-# ponowną próbę.
+# Analiza jednego kawałka tekstu: pytamy AI, sprawdzamy odpowiedź, a gdy jest
+# zła, robimy 1 ponowną próbę.
 import json
 
 from analyze_request import AnalyzeRequest
 from llm_client import ask_llm_for_json
 from prompt import build_first_messages, build_retry_messages
 from schemas import AnalysisResult
-from settings import settings
 
 # 1 pierwsza próba + 1 ponowna próba (wymóg z briefu).
 MAX_ATTEMPTS = 2
@@ -34,12 +33,12 @@ def to_validated_result(
     return AnalysisResult.model_validate(answer_data)
 
 
-async def analyze_document(request: AnalyzeRequest) -> AnalysisResult:
-    # Przycinamy tekst, żeby zmieścić się w darmowym limicie tokenów.
-    document_text = request.text[: settings.max_document_characters]
-    messages = build_first_messages(document_text)
+async def analyze_text(
+    text: str, request: AnalyzeRequest, first_model: int = 0
+) -> AnalysisResult:
+    messages = build_first_messages(text)
     for _attempt in range(MAX_ATTEMPTS):
-        ai_answer = await ask_llm_for_json(messages)
+        ai_answer = await ask_llm_for_json(messages, first_model)
         try:
             return to_validated_result(ai_answer, request)
         except ValueError as validation_error:

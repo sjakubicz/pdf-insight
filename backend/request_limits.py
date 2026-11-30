@@ -2,6 +2,7 @@
 # zapytania.
 import time
 from collections import defaultdict, deque
+from collections.abc import Callable
 
 from fastapi import HTTPException, Request
 
@@ -36,11 +37,12 @@ def enforce_rate_limit(request: Request) -> None:
     request_times.append(now)
 
 
-def enforce_body_size(request: Request) -> None:
-    # Odrzucamy zbyt duże zapytanie, zanim serwer zacznie je czytać.
-    declared_size = request.headers.get('content-length', '0')
-    if (
-        not declared_size.isdigit()
-        or int(declared_size) > settings.max_request_bytes
-    ):
-        raise HTTPException(413, 'Dokument jest za duży.')
+def limit_body_size(max_bytes: int) -> Callable[[Request], None]:
+    # Zwraca sprawdzenie dla FastAPI: odrzucamy zbyt duże zapytanie, zanim
+    # serwer zacznie je czytać. Każdy endpoint może mieć inny limit.
+    def enforce_body_size(request: Request) -> None:
+        declared_size = request.headers.get('content-length', '0')
+        if not declared_size.isdigit() or int(declared_size) > max_bytes:
+            raise HTTPException(413, 'Dokument jest za duży.')
+
+    return enforce_body_size

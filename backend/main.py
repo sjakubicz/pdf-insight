@@ -1,13 +1,11 @@
-# Punkt startowy API (FastAPI). Frontend z GitHub Pages wysyła tu tekst PDF,
-# a serwer - który jako jedyny zna klucz API - pyta AI i zwraca sprawdzony JSON.
-from fastapi import Depends, FastAPI, HTTPException
+# Punkt startowy API (FastAPI). Frontend z GitHub Pages wysyła tu tekst PDF
+# (albo obrazy stron skanu), a serwer - który jako jedyny zna klucz API -
+# pyta AI i zwraca sprawdzony wynik.
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from analyze_request import AnalyzeRequest
-from analyzer import AnalysisFailedError, analyze_document
-from groq_api import LlmUnavailableError
-from request_limits import enforce_body_size, enforce_rate_limit
-from schemas import AnalysisResult
+import analyze_route
+import ocr_route
 from settings import settings
 
 app = FastAPI(title='PDF Insight API')
@@ -20,22 +18,5 @@ app.add_middleware(
     allow_headers=['Content-Type'],
 )
 
-
-@app.post(
-    '/analyze',
-    # Sprawdzenia uruchamiane przed każdą analizą.
-    dependencies=[Depends(enforce_body_size), Depends(enforce_rate_limit)],
-)
-async def analyze(request: AnalyzeRequest) -> AnalysisResult:
-    # FastAPI samo sprawdza wejście (AnalyzeRequest) i wyjście (AnalysisResult).
-    try:
-        return await analyze_document(request)
-    except LlmUnavailableError as error:
-        # 503 = usługa AI niedostępna lub przeciążona (np. wyczerpany darmowy
-        # limit).
-        raise HTTPException(
-            503, 'Usługa AI jest chwilowo niedostępna.'
-        ) from error
-    except AnalysisFailedError as error:
-        # 502 = AI odpowiedziało, ale dwa razy niezgodnie ze schematem.
-        raise HTTPException(502, 'AI zwróciło niepoprawny wynik.') from error
+app.include_router(analyze_route.router)
+app.include_router(ocr_route.router)

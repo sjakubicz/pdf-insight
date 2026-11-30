@@ -18,6 +18,8 @@ class DocumentInfo(BaseModel):
     title: str | None
     # datetime.date akceptuje tylko prawdziwą datę ISO 8601, np. "2026-09-01".
     date: datetime.date | None
+    # Pole dodane przez nas: true = przeanalizowano tylko część dokumentu.
+    partialAnalysis: bool = False
 
 
 class Entities(BaseModel):
