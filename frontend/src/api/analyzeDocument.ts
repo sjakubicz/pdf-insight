@@ -2,6 +2,7 @@
 import { analysisSchema, type Analysis } from '../lib/analysisSchema';
 import { UserFacingError } from '../lib/userFacingError';
 import { messageForStatus } from './apiErrorMessages';
+import { toAnalyzeUrl } from './analyzeUrl';
 
 // Backend robi do 2 prób po max 25 s, więc czekamy trochę dłużej niż jedna próba.
 const REQUEST_TIMEOUT_MS = 40_000;
@@ -18,7 +19,7 @@ const sendToApi = async (request: AnalyzeRequest): Promise<Response> => {
   const limitedRequest = { ...request, text: request.text.slice(0, MAX_TEXT_CHARACTERS_TO_SEND) };
   try {
     // Adres backendu pochodzi ze zmiennej VITE_API_URL ustawianej przy budowaniu.
-    return await fetch(`${import.meta.env.VITE_API_URL}/analyze`, {
+    return await fetch(toAnalyzeUrl(import.meta.env.VITE_API_URL), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(limitedRequest),
