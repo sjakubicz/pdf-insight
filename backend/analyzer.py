@@ -19,11 +19,10 @@ def to_validated_result(ai_answer: str, request: AnalyzeRequest) -> AnalysisResu
     # json.loads i model_validate rzucają ValueError, gdy coś jest nie tak.
     answer_data = json.loads(ai_answer)
     if not isinstance(answer_data, dict) or not isinstance(answer_data.get("document"), dict):
-        raise ValueError("Answer must be a JSON object with a 'document' object")  # noqa: TRY004
+        raise ValueError("Answer must be a JSON object with a 'document' object")
     # Nazwę pliku i liczbę stron znamy na pewno, więc nie pozwalamy AI ich zgadywać.
     answer_data["document"]["fileName"] = request.fileName
     answer_data["document"]["pages"] = request.pages
-    answer_data["document"]["textTruncated"] = len(request.text) > settings.max_document_characters
     return AnalysisResult.model_validate(answer_data)
 
 

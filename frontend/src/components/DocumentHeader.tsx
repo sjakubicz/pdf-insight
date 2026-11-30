@@ -17,8 +17,5 @@ export const DocumentHeader: FC<DocumentHeaderProps> = ({ document }) => (
       <li>Strony: {document.pages}</li>
       <li>Data: {document.date ? formatDate(document.date) : 'brak'}</li>
     </ul>
-    {document.textTruncated && (
-      <p className="warning">Dokument jest długi — przeanalizowano tylko jego początkową część.</p>
-    )}
   </header>
 );

@@ -17,8 +17,6 @@ class DocumentInfo(BaseModel):
     title: str | None
     # datetime.date akceptuje tylko prawdziwą datę ISO 8601, np. "2026-09-01".
     date: datetime.date | None
-    # Pole dodane przez nas (brief pozwala dodawać pola): czy tekst został przycięty.
-    textTruncated: bool = False
 
 
 class Entities(BaseModel):

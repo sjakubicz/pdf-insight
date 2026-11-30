@@ -6,11 +6,6 @@
   overflow-wrap: anywhere;
 }
 
-.warning {
-  margin: 0.75rem 0 0;
-  color: var(--color-accent);
-}
-
 /* Podgląd JSON: stała wysokość z przewijaniem, długie linie są zawijane. */
 .json-preview {
   margin: 1rem 0 0;

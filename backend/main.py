@@ -16,18 +16,12 @@ app = FastAPI(title="PDF Insight API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origin_list,
-    allow_methods=["GET", "POST"],
+    allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )
 
 # Sprawdzenia uruchamiane przed każdą analizą.
 request_limits = [Depends(enforce_body_size), Depends(enforce_rate_limit)]
-
-
-@app.get("/health")
-def health_check() -> dict[str, str]:
-    # Prosty test "czy serwer żyje".
-    return {"status": "ok"}
 
 
 @app.post("/analyze", dependencies=request_limits)
