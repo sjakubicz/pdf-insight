@@ -47,3 +47,7 @@
 11. **Przycisk rozpychał stronę na telefonie.** Po przejściu na Chakra UI napis
     „Pobierz umowa-…-insight.json” nie zawijał się i wystawał o 4 px na ekranie 360 px.
     Wyłapał to test E2E. Skróciłem napis do „Pobierz plik JSON”, bez zmiany domyślnego stylu przycisku.
+12. **Wymóg 30 s nie był zagwarantowany.** Limit jednej odpowiedzi AI wynosił 25 s, a przy ponownej próbie
+    najgorszy przypadek dawał ok. 50 s. Do tego `timeout` w httpx liczy osobno każdą fazę zapytania, a nie
+    całość. Poprawka: twardy limit 12 s na całe zapytanie (`asyncio.timeout`), 30 s we frontendzie
+    i osobny komunikat „Analiza trwa zbyt długo”. Sprawdzone testem z serwerem, który nie odpowiada.

@@ -31,6 +31,8 @@ Przeglądarka (React, GitHub Pages)        Backend (FastAPI, Vercel)          AI
 - **LLM: Groq (darmowy plan).** Model `openai/gpt-oss-120b`, `temperature: 0`, tryb JSON, odpowiedź w 2–4 s.
   Darmowy limit to 8000 tokenów/min na model, więc przy przeciążeniu (HTTP 429) backend przechodzi
   na `qwen/qwen3.8-27b`, a potem `openai/gpt-oss-20b`.
+- **Wynik w < 30 s (Definition of Done):** jedno zapytanie do AI ma twardy limit 12 s, a analiza robi
+  maks. 2 próby. Frontend czeka maks. 30 s i potem pokazuje błąd z ponowieniem. Zwykle wynik jest po 2–4 s.
 - **Walidacja dwa razy:** Pydantic na backendzie (1 ponowna próba z opisem błędu dla modelu)
   i Zod na frontendzie przed wyświetleniem. `fileName` i `pages` wpisuje kod, nie AI.
 - **Prompt injection:** treść PDF jest w tagach `<document>` oznaczonych jako dane, tagi w treści są usuwane,
