@@ -59,6 +59,10 @@
    nie przepuszcza przekierowań w preflight CORS. Lokalnie tego nie było widać. Wyłapał to dopiero ten sam
    zestaw testów E2E puszczony na publicznym demo. Poprawka w kodzie (`api/analyzeUrl.ts` + test),
    żeby ukośnik w konfiguracji nie mógł już zepsuć aplikacji.
+9. **Poprawka zepsuła CI.** Nowy kod wywoływał `.replace()` na `VITE_API_URL`, które w CI nie istnieje
+   (nie ma tam pliku `.env`). Lokalnie testy przechodziły, bo `.env` był na dysku. GitHub Actions zatrzymał
+   deploy na etapie lint/test, więc zepsuta wersja nie trafiła na demo. Odtworzyłem błąd lokalnie bez `.env`
+   i ustawiłem stały adres testowy w konfiguracji Vitest.
 
 ## Weryfikacja
 
