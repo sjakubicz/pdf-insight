@@ -1,4 +1,4 @@
-# Backend: lint (ruff) i testy (pytest). Wdrożenie robi Vercel.
+# Backend: lint (ruff), typy (pyright) i testy (pytest). Wdrożenie robi Vercel.
 name: Backend (lint, test)
 
 on:
@@ -22,4 +22,6 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      # Sprawdzanie typów tym samym silnikiem, którego używa Pylance w VS Code.
+      - run: uvx pyright
       - run: uv run pytest -q
