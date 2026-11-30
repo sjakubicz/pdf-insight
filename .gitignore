@@ -1,0 +1,9 @@
+# Sekrety nigdy nie trafiają do repozytorium (tylko szablony .env.example).
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.venv/
+__pycache__/
+.vercel/
