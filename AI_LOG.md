@@ -54,9 +54,15 @@
    2–3 pliki pod rząd mógłby trafić na błąd. Limity są liczone osobno dla każdego modelu, więc dodałem
    automatyczne przełączanie na kolejny model przy 429 (z testem) i zmniejszyłem fragment tekstu do 15 000 znaków.
 
+8. **Demo nie działało po wdrożeniu.** Adres backendu w `VITE_API_URL` kończył się ukośnikiem,
+   więc frontend wołał `…vercel.app//analyze`. Vercel odpowiadał przekierowaniem 308, a przeglądarka
+   nie przepuszcza przekierowań w preflight CORS. Lokalnie tego nie było widać. Wyłapał to dopiero ten sam
+   zestaw testów E2E puszczony na publicznym demo. Poprawka w kodzie (`api/analyzeUrl.ts` + test),
+   żeby ukośnik w konfiguracji nie mógł już zepsuć aplikacji.
+
 ## Weryfikacja
 
-- Frontend: `tsc` strict bez błędów, ESLint + Prettier, 19 testów Vitest (schemat Zod, walidacja pliku, obsługa API).
+- Frontend: `tsc` strict bez błędów, ESLint + Prettier, 20 testów Vitest (schemat Zod, walidacja pliku, obsługa API, adres API).
 - Backend: ruff, 18 testów pytest (schemat, ponowna próba, limity, CORS, prompt injection, przełączanie modeli).
 - E2E (Playwright, build produkcyjny, prawdziwy LLM): upload i drag & drop, odrzucenie nie-PDF, > 10 MB,
   uszkodzonego PDF i skanu, analiza w 1–4 s, podgląd i pobranie `.json` zgodnego ze schematem,
