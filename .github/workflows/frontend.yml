@@ -1,0 +1,49 @@
+# Frontend: lint -> build -> deploy na GitHub Pages (przy każdym pushu do main).
+name: Frontend (lint, build, deploy)
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+permissions: { contents: read }
+
+# Nie wdrażamy dwóch wersji naraz - nowszy push anuluje starszy.
+concurrency: { group: pages, cancel-in-progress: true }
+
+defaults: { run: { working-directory: frontend } }
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  build:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      # Adres backendu to publiczny URL (nie sekret) - trzymamy go w zmiennych repozytorium.
+      - run: npm run build
+        env: { VITE_API_URL: '${{ vars.VITE_API_URL }}' }
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: frontend/dist }
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
