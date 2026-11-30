@@ -19,8 +19,9 @@
 3. „Wersja minimum: wszystko z MUST ma działać i ma być porządnie przetestowane.”
 4. „Stylowanie strony zrób w Chakra UI 3.38.0, zachowaj jak najwięcej stylu domyślnego, motyw ciemny.
    Zrób wersję polską i angielską używając intl (w kodzie tylko FormattedMessage). Wcięcia 4 spacje.”
-5. Research darmowego LLM API i darmowego hostingu FastAPI. Kryteria: działa 14 dni bez mojego komputera,
-   wynik w < 30 s, klucz tylko na serwerze. Wynik: Groq + Vercel (Render odpadł przez ok. 50 s budzenia).
+5. „Sprawdź, czy da się robić OCR qwenem, i dodaj go dla skanów. Historia analiz w Redux z persist.
+   Obsłuż długie dokumenty w sensowny sposób. Jeśli coś zagrażałoby MUST, tego nie rób.
+   Potem przetestuj jeszcze raz pod kątem kryteriów oceny.”
 
 ## Gdzie AI się pomyliło i jak to poprawiłem
 
@@ -51,3 +52,23 @@
     najgorszy przypadek dawał ok. 50 s. Do tego `timeout` w httpx liczy osobno każdą fazę zapytania, a nie
     całość. Poprawka: twardy limit 12 s na całe zapytanie (`asyncio.timeout`), 30 s we frontendzie
     i osobny komunikat „Analiza trwa zbyt długo”. Sprawdzone testem z serwerem, który nie odpowiada.
+13. **Zmyślanie przy bardzo krótkich dokumentach.** Schemat wymaga 3–5 zdań i 3–7 punktów, więc przy PDF
+    z samym tytułem model dopisał nieistniejące „terminy i wymagania techniczne”. Prompt każe teraz w takim
+    przypadku napisać, co dokument faktycznie zawiera i że innych informacji brak. Sprawdzone na 4 krótkich
+    i 3 normalnych dokumentach.
+14. **Brak przełączania przy awarii modelu.** Kolejny model był używany tylko przy limicie (429).
+    Teraz także przy wycofanym modelu (404) i awarii po stronie Groq (5xx), żeby demo przetrwało 14 dni.
+15. **Po cichu pomijany fragment długiego dokumentu.** Gdy fragment trafił na wyczerpany limit AI, znikał z wyniku
+    bez żadnej informacji (w teście zniknęła jedna z 4 firm). Teraz backend czeka na odnowienie limitu,
+    a gdy część i tak nie zdąży, wynik ma `partialAnalysis: true` i stronę z ostrzeżeniem.
+16. **Domyślny limit httpx 5 s.** Przy zmianie limitu czasu AI usunęło parametr `timeout` z klienta httpx,
+    zakładając, że wystarczy `asyncio.timeout`. httpx ma jednak własne domyślne 5 s na fazę, więc odpowiedź
+    dłuższa niż 5 s kończyłaby się błędem. Test z serwerem odpowiadającym po 6 s pada na starym kodzie
+    i przechodzi na poprawionym.
+17. **OCR zmyślał treść.** Na obrazie z samymi szarymi ramkami (bez tekstu) model „przepisał” całą stronę
+    internetową, a analiza pokazała ją jako wynik. Prompt OCR każe teraz przepisywać tylko widoczne znaki
+    i zwracać `NO_TEXT`. Sprawdzone na dokładnie tym obrazie, który wysyła przeglądarka.
+18. **Biblioteka działała w typach, nie w przeglądarce.** Import `redux-persist/lib/storage` (CommonJS)
+    przechodził TypeScript i lint, ale w Vite strona się nie renderowała (`storage.getItem is not a function`).
+    Poprawka: wersja ESM `redux-persist/es/storage`. Do tego typy redux-persist 6 gubią typ stanu
+    w `configureStore` (wychodzi `any`), więc typ stanu jest podany jawnie.
