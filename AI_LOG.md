@@ -63,11 +63,16 @@
    (nie ma tam pliku `.env`). Lokalnie testy przechodziły, bo `.env` był na dysku. GitHub Actions zatrzymał
    deploy na etapie lint/test, więc zepsuta wersja nie trafiła na demo. Odtworzyłem błąd lokalnie bez `.env`
    i ustawiłem stały adres testowy w konfiguracji Vitest.
+10. **Backend świecił na czerwono w VS Code.** AI nie dodało konfiguracji edytora, więc VS Code używał
+    systemowego Pythona 3.8 bez FastAPI (44 błędy). Pyright, czyli silnik Pylance, znalazł też realną usterkę:
+    w pętli wyboru modelu zmienna `response` mogła być niezdefiniowana. Poprawki: `.vscode/settings.json`
+    i `pyrightconfig.json` wskazujące `backend/.venv`, przepisana pętla (`groq_api.py`), testy na `monkeypatch`
+    (przywraca podmienione funkcje po teście) i pyright w CI. Wynik: 0 błędów.
 
 ## Weryfikacja
 
 - Frontend: `tsc` strict bez błędów, ESLint + Prettier, 20 testów Vitest (schemat Zod, walidacja pliku, obsługa API, adres API).
-- Backend: ruff, 18 testów pytest (schemat, ponowna próba, limity, CORS, prompt injection, przełączanie modeli).
+- Backend: ruff, pyright (0 błędów), 18 testów pytest (schemat, ponowna próba, limity, CORS, prompt injection, przełączanie modeli).
 - E2E (Playwright, build produkcyjny, prawdziwy LLM): upload i drag & drop, odrzucenie nie-PDF, > 10 MB,
   uszkodzonego PDF i skanu, analiza w 1–4 s, podgląd i pobranie `.json` zgodnego ze schematem,
   błąd sieci z ponowieniem, odrzucenie wyniku niezgodnego ze schematem, prompt injection, klawiatura,

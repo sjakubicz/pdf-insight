@@ -25,7 +25,7 @@ Przeglądarka (React, GitHub Pages)        Backend (FastAPI, Vercel)          AI
 | `frontend/src/components/` | komponenty React (`FC`, funkcje strzałkowe) | widok i stany: pusty, ładowanie, błąd, wynik |
 | `frontend/src/lib/` | odczyt PDF, schemat Zod, hook przepływu, formatowanie | logika bez UI |
 | `frontend/src/api/` | `analyzeDocument.ts` | jedyne miejsce, które woła backend |
-| `backend/` | `main.py` → `analyzer.py` → `llm_client.py` | proxy do AI; tylko ono zna klucz API |
+| `backend/` | `main.py` → `analyzer.py` → `llm_client.py` → `groq_api.py` | proxy do AI; tylko ono zna klucz API |
 
 ## Podjęte decyzje
 
