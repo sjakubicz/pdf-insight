@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from analyze_request import AnalyzeRequest
 from analyzer import AnalysisFailedError, analyze_document
-from llm_client import LlmUnavailableError
+from groq_api import LlmUnavailableError
 from request_limits import enforce_body_size, enforce_rate_limit
 from schemas import AnalysisResult
 from settings import settings

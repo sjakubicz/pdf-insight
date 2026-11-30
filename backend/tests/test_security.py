@@ -1,4 +1,5 @@
 # Testy zabezpieczeń: prompt injection, limit zapytań, limit rozmiaru, CORS.
+import pytest
 from fastapi.testclient import TestClient
 
 import analyzer
@@ -15,11 +16,11 @@ def test_document_cannot_close_its_data_tag() -> None:
     assert messages[1]["content"].lower().count("document>") == 2
 
 
-def test_rate_limit_blocks_too_many_requests() -> None:
+def test_rate_limit_blocks_too_many_requests(monkeypatch: pytest.MonkeyPatch) -> None:
     async def fake_ask_llm(_messages: list[dict[str, str]]) -> str:
         return answer_with()
 
-    analyzer.ask_llm_for_json = fake_ask_llm
+    monkeypatch.setattr(analyzer, "ask_llm_for_json", fake_ask_llm)
     statuses = [client.post("/analyze", json=VALID_REQUEST).status_code for _ in range(11)]
     assert statuses[:10] == [200] * 10
     assert statuses[10] == 429
