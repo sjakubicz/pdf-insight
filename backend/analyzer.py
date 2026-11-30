@@ -1,4 +1,5 @@
-# Logika analizy: pytamy AI, sprawdzamy odpowiedź, a gdy jest zła, robimy 1 ponowną próbę.
+# Logika analizy: pytamy AI, sprawdzamy odpowiedź, a gdy jest zła, robimy 1
+# ponowną próbę.
 import json
 
 from analyze_request import AnalyzeRequest
@@ -15,14 +16,21 @@ class AnalysisFailedError(Exception):
     """AI dwa razy z rzędu zwróciło wynik niezgodny ze schematem."""
 
 
-def to_validated_result(ai_answer: str, request: AnalyzeRequest) -> AnalysisResult:
+def to_validated_result(
+    ai_answer: str, request: AnalyzeRequest
+) -> AnalysisResult:
     # json.loads i model_validate rzucają ValueError, gdy coś jest nie tak.
     answer_data = json.loads(ai_answer)
-    if not isinstance(answer_data, dict) or not isinstance(answer_data.get("document"), dict):
-        raise ValueError("Answer must be a JSON object with a 'document' object")
-    # Nazwę pliku i liczbę stron znamy na pewno, więc nie pozwalamy AI ich zgadywać.
-    answer_data["document"]["fileName"] = request.fileName
-    answer_data["document"]["pages"] = request.pages
+    if not isinstance(answer_data, dict) or not isinstance(
+        answer_data.get('document'), dict
+    ):
+        raise ValueError(
+            "Answer must be a JSON object with a 'document' object"
+        )
+    # Nazwę pliku i liczbę stron znamy na pewno, więc nie pozwalamy AI ich
+    # zgadywać.
+    answer_data['document']['fileName'] = request.fileName
+    answer_data['document']['pages'] = request.pages
     return AnalysisResult.model_validate(answer_data)
 
 
@@ -36,5 +44,7 @@ async def analyze_document(request: AnalyzeRequest) -> AnalysisResult:
             return to_validated_result(ai_answer, request)
         except ValueError as validation_error:
             # Przy ponownej próbie mówimy modelowi, co dokładnie było źle.
-            messages = build_retry_messages(messages, ai_answer, str(validation_error))
-    raise AnalysisFailedError("AI zwróciło niepoprawny wynik dwa razy")
+            messages = build_retry_messages(
+                messages, ai_answer, str(validation_error)
+            )
+    raise AnalysisFailedError('AI zwróciło niepoprawny wynik dwa razy')

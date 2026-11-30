@@ -14,25 +14,30 @@ class LlmUnavailableError(Exception):
 
 async def post_to_groq(model: str, messages: list[Message]) -> httpx.Response:
     request_body = {
-        "model": model,
-        "messages": messages,
-        # temperature 0 = najbardziej przewidywalne odpowiedzi, mniej "fantazji".
-        "temperature": 0,
-        "reasoning_effort": settings.groq_reasoning_effort,
+        'model': model,
+        'messages': messages,
+        # temperature 0 = najbardziej przewidywalne odpowiedzi, mniej
+        # "fantazji".
+        'temperature': 0,
+        'reasoning_effort': settings.groq_reasoning_effort,
         # Tryb JSON: model musi odpowiedzieć poprawnym obiektem JSON.
-        "response_format": {"type": "json_object"},
+        'response_format': {'type': 'json_object'},
     }
-    headers = {"Authorization": f"Bearer {settings.groq_api_key}"}
+    headers = {'Authorization': f'Bearer {settings.groq_api_key}'}
     try:
-        async with httpx.AsyncClient(timeout=LLM_TIMEOUT_SECONDS) as http_client:
-            return await http_client.post(settings.groq_api_url, json=request_body, headers=headers)
+        async with httpx.AsyncClient(
+            timeout=LLM_TIMEOUT_SECONDS
+        ) as http_client:
+            return await http_client.post(
+                settings.groq_api_url, json=request_body, headers=headers
+            )
     except httpx.HTTPError as error:
-        raise LlmUnavailableError("Brak połączenia z API AI") from error
+        raise LlmUnavailableError('Brak połączenia z API AI') from error
 
 
 async def post_to_first_free_model(messages: list[Message]) -> httpx.Response:
-    # Darmowy limit jest osobny dla każdego modelu. Gdy model jest przeciążony (429),
-    # próbujemy następnego. Odpowiedź ostatniego modelu zwracamy zawsze.
+    # Darmowy limit jest osobny dla każdego modelu. Gdy model jest przeciążony
+    # (429), próbujemy następnego. Odpowiedź ostatniego modelu zwracamy zawsze.
     models = settings.groq_model_list
     for model in models[:-1]:
         response = await post_to_groq(model, messages)
