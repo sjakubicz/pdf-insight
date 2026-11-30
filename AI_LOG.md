@@ -17,7 +17,9 @@
    Funkcje w React strzałkowe, komponenty typowane przez `FC`. Najpierw bez komentarzy, nazwy mają
    opisywać same siebie, potem weryfikacja i komentarze.”
 3. „Wersja minimum: wszystko z MUST ma działać i ma być porządnie przetestowane.”
-4. Research darmowego LLM API i darmowego hostingu FastAPI. Kryteria: działa 14 dni bez mojego komputera,
+4. „Stylowanie strony zrób w Chakra UI 3.38.0, zachowaj jak najwięcej stylu domyślnego, motyw ciemny.
+   Zrób wersję polską i angielską używając intl (w kodzie tylko FormattedMessage). Wcięcia 4 spacje.”
+5. Research darmowego LLM API i darmowego hostingu FastAPI. Kryteria: działa 14 dni bez mojego komputera,
    wynik w < 30 s, klucz tylko na serwerze. Wynik: Groq + Vercel (Render odpadł przez ok. 50 s budzenia).
 
 ## Gdzie AI się pomyliło i jak to poprawiłem
@@ -42,3 +44,6 @@
    deploy, więc zepsuta wersja nie trafiła na demo. Błąd odtworzyłem lokalnie bez `.env` i poprawiłem.
 10. **Możliwie niezdefiniowana zmienna.** Pylance wskazał, że w pętli wyboru modelu `response` mogła nie istnieć.
     Pętla jest przepisana (`groq_api.py`).
+11. **Przycisk rozpychał stronę na telefonie.** Po przejściu na Chakra UI napis
+    „Pobierz umowa-…-insight.json” nie zawijał się i wystawał o 4 px na ekranie 360 px.
+    Wyłapał to test E2E. Skróciłem napis do „Pobierz plik JSON”, bez zmiany domyślnego stylu przycisku.

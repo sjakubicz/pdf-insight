@@ -17,7 +17,8 @@ Przeglądarka (React, GitHub Pages)        Backend (FastAPI, Vercel)          AI
 8. walidacja Zod → widok → pobranie .json
 ```
 
-- `frontend/src/components/`: widoki i stany (pusty, ładowanie, błąd, wynik).
+- `frontend/src/components/`: widoki i stany (pusty, ładowanie, błąd, wynik) w Chakra UI.
+- `frontend/src/i18n/`: tłumaczenia PL i EN (react-intl).
 - `frontend/src/lib/`: odczyt PDF, schemat Zod, przepływ analizy.
 - `frontend/src/api/`: wywołanie backendu.
 - `backend/`: `main.py` → `analyzer.py` → `llm_client.py` → `groq_api.py`. Tylko backend zna klucz API.
@@ -35,6 +36,9 @@ Przeglądarka (React, GitHub Pages)        Backend (FastAPI, Vercel)          AI
 - **Prompt injection:** treść PDF jest w tagach `<document>` oznaczonych jako dane, tagi w treści są usuwane,
   wynik musi przejść schemat, a React wyświetla go jako tekst (bez `dangerouslySetInnerHTML`).
 - **Bezpieczeństwo API:** CORS tylko dla domeny demo, limit 10 zapytań/min na IP, limit rozmiaru zapytania.
+- **Wygląd: Chakra UI 3 z domyślnym motywem w trybie ciemnym**, bez własnego CSS.
+- **Wersja polska i angielska (react-intl):** w kodzie nie ma tekstów, tylko identyfikatory
+  (`<FormattedMessage id="..." />`). Brak tłumaczenia albo literówka w identyfikatorze to błąd kompilacji.
 - **Jedna strona, bez routera**, więc nie potrzeba `HashRouter` ani `404.html`.
 
 ## Uruchomienie lokalne
