@@ -25,3 +25,9 @@ pythonpath = ["."]
 # Vercel: aplikacja FastAPI to zmienna "app" w pliku main.py.
 [tool.vercel]
 entrypoint = "main:app"
+
+# Pylance/pyright (sprawdzanie typów w VS Code), gdy otwarty jest sam katalog backend.
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
