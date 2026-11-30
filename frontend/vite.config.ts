@@ -6,5 +6,6 @@ export default defineConfig({
   // GitHub Pages serwuje stronę pod https://<user>.github.io/pdf-insight/
   base: '/pdf-insight/',
   plugins: [react()],
-  test: { environment: 'node' },
+  // Testy nie czytają pliku .env (w CI go nie ma), więc podajemy stały adres testowy.
+  test: { environment: 'node', env: { VITE_API_URL: 'http://api.test' } },
 });
