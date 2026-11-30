@@ -90,8 +90,9 @@ npm run dev            # http://localhost:5173/pdf-insight/
 - **Długie dokumenty:** analizowane jest pierwsze ok. 33–36 tys. znaków (ok. 11–12 stron), bo darmowy limit
   to 8000 tokenów/min na model. Dalsza część jest pomijana, a strona to sygnalizuje (`partialAnalysis`).
 - **OCR** czyta tylko 3 pierwsze strony skanu (limit tokenów obrazu) i zależy od jakości skanu.
-- **Darmowy limit Groq jest wspólny dla wszystkich użytkowników demo.** Przy wielu analizach na minutę możliwe
-  jest czekanie, częściowy wynik długiego dokumentu albo komunikat „Usługa AI jest chwilowo przeciążona”.
+- **Darmowy limit Groq jest wspólny dla wszystkich użytkowników demo** (8000 tokenów/min i 200 000 tokenów/dobę
+  na model). Przy wielu analizach możliwe jest czekanie, częściowy wynik długiego dokumentu albo komunikat
+  „Usługa AI jest chwilowo przeciążona”. Gdy główny model wyczerpie limit, analizy przejmują pozostałe modele.
 - **Limit zapytań jest w pamięci instancji serverless,** więc przy wielu instancjach Vercel jest przybliżony.
 - **Historia** zawiera wyniki analiz w localStorage tej przeglądarki (z przyciskiem „Wyczyść historię”).
 - **Poufność:** tekst (a przy skanie obrazy stron) trafia do zewnętrznego API (Groq). Dla poufnych dokumentów
