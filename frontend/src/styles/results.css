@@ -14,10 +14,10 @@
   justify-self: start;
 }
 
-/* Siatka: tyle kolumn, ile się zmieści (min. 240px), na telefonie jedna. */
+/* Siatka: tyle kolumn, ile się zmieści (min. 320px): na komputerze 2, na telefonie 1. */
 .results-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 1rem;
 }
 
