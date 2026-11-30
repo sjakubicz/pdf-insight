@@ -5,7 +5,7 @@ i zamienia treść w uporządkowane dane JSON zgodne ze schematem z briefu.
 
 **Demo:** https://sjakubicz.github.io/pdf-insight/
 
-<img src="docs/screenshot-mobile.png" alt="Wynik analizy umowy na ekranie 360 px" width="300">
+<img src="docs/screenshot-desktop.png" alt="Wynik analizy przykładowej umowy na komputerze" width="560"> <img src="docs/screenshot-mobile.png" alt="Ten sam wynik na ekranie 360 px" width="200">
 
 Przykładowe pliki do przetestowania są w [`samples/`](samples/). Wszystkie są **fikcyjne**:
 umowa PL, faktura EN, notatka z próbą prompt injection oraz skan bez warstwy tekstowej.
