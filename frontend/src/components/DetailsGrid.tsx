@@ -1,40 +1,42 @@
-// Siatka szczegółów: organizacje, osoby, kwoty i daty w czytelnej formie.
+// Siatka szczegółów: organizacje, osoby, kwoty i daty (2 kolumny, na telefonie 1).
+import { SimpleGrid } from '@chakra-ui/react';
 import type { FC } from 'react';
+import { FormattedDate, FormattedNumber } from 'react-intl';
 import type { Analysis } from '../lib/analysisSchema';
-import { formatAmount, formatDate } from '../lib/formatters';
+import { isoDateToLocalDate } from '../lib/isoDate';
 import { FactList } from './FactList';
 import { ResultSection } from './ResultSection';
 import { TextList } from './TextList';
 
 interface DetailsGridProps {
-  analysis: Analysis;
+    analysis: Analysis;
 }
 
 export const DetailsGrid: FC<DetailsGridProps> = ({ analysis }) => {
-  // Zamieniamy surowe dane na pary "wartość + kontekst" do wyświetlenia.
-  const amountFacts = analysis.amounts.map((amount) => ({
-    label: formatAmount(amount.value, amount.currency),
-    context: amount.context,
-  }));
-  const dateFacts = analysis.dates.map((event) => ({
-    label: formatDate(event.date),
-    context: event.context,
-  }));
+    // Kwoty i daty formatujemy wg języka strony, np. "12 500,00 zł" albo "PLN 12,500.00".
+    const amountFacts = analysis.amounts.map((amount) => ({
+        value: <FormattedNumber value={amount.value} style="currency" currency={amount.currency} />,
+        context: amount.context,
+    }));
+    const dateFacts = analysis.dates.map((event) => ({
+        value: <FormattedDate value={isoDateToLocalDate(event.date)} dateStyle="long" />,
+        context: event.context,
+    }));
 
-  return (
-    <div className="results-grid">
-      <ResultSection title="Organizacje">
-        <TextList items={analysis.entities.organizations} />
-      </ResultSection>
-      <ResultSection title="Osoby">
-        <TextList items={analysis.entities.people} />
-      </ResultSection>
-      <ResultSection title="Kwoty">
-        <FactList facts={amountFacts} />
-      </ResultSection>
-      <ResultSection title="Daty">
-        <FactList facts={dateFacts} />
-      </ResultSection>
-    </div>
-  );
+    return (
+        <SimpleGrid columns={{ base: 1, md: 2 }} gap="4">
+            <ResultSection titleId="result.organizations">
+                <TextList items={analysis.entities.organizations} />
+            </ResultSection>
+            <ResultSection titleId="result.people">
+                <TextList items={analysis.entities.people} />
+            </ResultSection>
+            <ResultSection titleId="result.amounts">
+                <FactList facts={amountFacts} />
+            </ResultSection>
+            <ResultSection titleId="result.dates">
+                <FactList facts={dateFacts} />
+            </ResultSection>
+        </SimpleGrid>
+    );
 };

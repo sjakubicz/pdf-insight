@@ -1,13 +1,18 @@
 // Stan ładowania (F-06). role="status" sprawia, że czytnik ekranu przeczyta zmianę kroku.
+import { HStack, Spinner, Text } from '@chakra-ui/react';
 import type { FC } from 'react';
+import { FormattedMessage } from 'react-intl';
+import type { MessageId } from '../i18n/locales';
 
 interface LoadingStateProps {
-  step: string;
+    stepId: MessageId;
 }
 
-export const LoadingState: FC<LoadingStateProps> = ({ step }) => (
-  <div className="panel loading-state" role="status" aria-live="polite">
-    <span className="spinner" aria-hidden="true" />
-    <p>{step}</p>
-  </div>
+export const LoadingState: FC<LoadingStateProps> = ({ stepId }) => (
+    <HStack gap="4" borderWidth="1px" borderRadius="md" p="6" role="status" aria-live="polite">
+        <Spinner />
+        <Text>
+            <FormattedMessage id={stepId} />
+        </Text>
+    </HStack>
 );

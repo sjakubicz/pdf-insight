@@ -1,25 +1,42 @@
-// Stan błędu (F-06) z możliwością ponowienia. role="alert" = czytnik ekranu ogłosi błąd.
+// Stan błędu (F-06): komunikat i przyciski "spróbuj ponownie" / "wybierz inny plik".
+import { Alert, Button, HStack, Stack } from '@chakra-ui/react';
 import type { FC } from 'react';
+import { FormattedMessage } from 'react-intl';
+import type { AnalysisState } from '../lib/useDocumentAnalysis';
 
 interface ErrorStateProps {
-  message: string;
-  onRetry: (() => void) | null;
-  onChooseAnotherFile: () => void;
+    state: Extract<AnalysisState, { status: 'error' }>;
+    onRetry: (file: File) => void;
+    onChooseAnotherFile: () => void;
 }
 
-export const ErrorState: FC<ErrorStateProps> = ({ message, onRetry, onChooseAnotherFile }) => (
-  <div className="panel error-state" role="alert">
-    <h2>Nie udało się przeanalizować pliku</h2>
-    <p>{message}</p>
-    <div className="actions">
-      {onRetry && (
-        <button type="button" className="button" onClick={onRetry}>
-          Spróbuj ponownie
-        </button>
-      )}
-      <button type="button" className="button button--secondary" onClick={onChooseAnotherFile}>
-        Wybierz inny plik
-      </button>
-    </div>
-  </div>
-);
+export const ErrorState: FC<ErrorStateProps> = ({ state, onRetry, onChooseAnotherFile }) => {
+    const { fileToRetry } = state;
+
+    return (
+        <Stack gap="4">
+            <Alert.Root status="error" role="alert">
+                <Alert.Indicator />
+                <Alert.Content>
+                    <Alert.Title>
+                        <FormattedMessage id="error.title" />
+                    </Alert.Title>
+                    <Alert.Description>
+                        <FormattedMessage id={state.messageId} />
+                    </Alert.Description>
+                </Alert.Content>
+            </Alert.Root>
+            <HStack gap="3" wrap="wrap">
+                {/* Ponowienie ma sens tylko wtedy, gdy sam plik był w porządku. */}
+                {fileToRetry && (
+                    <Button onClick={() => onRetry(fileToRetry)}>
+                        <FormattedMessage id="error.retry" />
+                    </Button>
+                )}
+                <Button variant="outline" onClick={onChooseAnotherFile}>
+                    <FormattedMessage id="error.chooseAnother" />
+                </Button>
+            </HStack>
+        </Stack>
+    );
+};

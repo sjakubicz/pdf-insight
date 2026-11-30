@@ -1,14 +1,21 @@
-// Jedna "karta" w wynikach: tytuł + dowolna zawartość.
+// Jedna karta w wynikach: tytuł (przetłumaczony) + dowolna zawartość.
+import { Card, Heading } from '@chakra-ui/react';
 import type { FC, ReactNode } from 'react';
+import { FormattedMessage } from 'react-intl';
+import type { MessageId } from '../i18n/locales';
 
 interface ResultSectionProps {
-  title: string;
-  children: ReactNode;
+    titleId: MessageId;
+    children: ReactNode;
 }
 
-export const ResultSection: FC<ResultSectionProps> = ({ title, children }) => (
-  <section className="panel result-section">
-    <h2>{title}</h2>
-    {children}
-  </section>
+export const ResultSection: FC<ResultSectionProps> = ({ titleId, children }) => (
+    <Card.Root minWidth="0">
+        <Card.Header>
+            <Heading as="h2" size="md">
+                <FormattedMessage id={titleId} />
+            </Heading>
+        </Card.Header>
+        <Card.Body>{children}</Card.Body>
+    </Card.Root>
 );

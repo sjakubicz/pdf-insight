@@ -1,25 +1,29 @@
 // Lista faktów: wartość (np. kwota lub data) + kontekst, czego dotyczy.
-import type { FC } from 'react';
+import { List, Text } from '@chakra-ui/react';
+import type { FC, ReactNode } from 'react';
+import { FormattedMessage } from 'react-intl';
 
 export interface Fact {
-  label: string;
-  context: string;
+    value: ReactNode;
+    context: string;
 }
 
 interface FactListProps {
-  facts: Fact[];
+    facts: Fact[];
 }
 
 export const FactList: FC<FactListProps> = ({ facts }) =>
-  facts.length === 0 ? (
-    <p className="muted">Brak w dokumencie</p>
-  ) : (
-    <ul className="fact-list">
-      {facts.map((fact, index) => (
-        <li key={index}>
-          <strong>{fact.label}</strong>
-          <span className="muted">{fact.context}</span>
-        </li>
-      ))}
-    </ul>
-  );
+    facts.length === 0 ? (
+        <Text color="fg.muted">
+            <FormattedMessage id="result.notInDocument" />
+        </Text>
+    ) : (
+        <List.Root variant="plain" gap="2">
+            {facts.map((fact, index) => (
+                <List.Item key={index} flexDirection="column" alignItems="start">
+                    <Text fontWeight="semibold">{fact.value}</Text>
+                    <Text color="fg.muted">{fact.context}</Text>
+                </List.Item>
+            ))}
+        </List.Root>
+    );

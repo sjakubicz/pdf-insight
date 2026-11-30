@@ -1,0 +1,19 @@
+{
+    "error.title": "The file could not be analyzed",
+    "error.retry": "Try again",
+    "error.chooseAnother": "Choose another file",
+    "error.notPdf": "This is not a PDF file. Choose a file with the .pdf extension.",
+    "error.emptyFile": "The file is empty.",
+    "error.tooBig": "The file is larger than 10 MB. Choose a smaller file.",
+    "error.cannotOpenPdf": "The PDF could not be opened. The file may be damaged or encrypted.",
+    "error.noTextLayer": "This PDF contains no text (it is probably a scan). Upload a PDF with text.",
+    "error.network": "No connection to the analysis server. Check your internet and try again.",
+    "error.tooLarge": "The document is too large to analyze.",
+    "error.rejected": "The server did not accept the document content.",
+    "error.tooManyRequests": "Too many analyses in a short time. Try again in a minute.",
+    "error.badAiAnswer": "The AI service did not return a valid result. Try again.",
+    "error.aiUnavailable": "The AI service is temporarily overloaded. Try again in a minute.",
+    "error.server": "The analysis server returned an error. Try again.",
+    "error.invalidResult": "The analysis result has an invalid format. Try again.",
+    "error.unexpected": "Something went wrong. Try again."
+}

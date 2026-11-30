@@ -1,11 +1,13 @@
-// Kod błędu HTTP z naszego serwera -> komunikat po polsku dla użytkownika.
-const MESSAGE_FOR_STATUS: Record<number, string> = {
-  413: 'Dokument jest za duży do analizy.',
-  422: 'Serwer nie przyjął treści dokumentu.',
-  429: 'Zbyt wiele analiz w krótkim czasie. Spróbuj ponownie za minutę.',
-  502: 'Usługa AI nie zwróciła poprawnego wyniku. Spróbuj ponownie.',
-  503: 'Usługa AI jest chwilowo przeciążona. Spróbuj ponownie za minutę.',
+// Kod błędu HTTP z naszego serwera -> identyfikator komunikatu dla użytkownika.
+import type { MessageId } from '../i18n/locales';
+
+const MESSAGE_ID_FOR_STATUS: Record<number, MessageId> = {
+    413: 'error.tooLarge',
+    422: 'error.rejected',
+    429: 'error.tooManyRequests',
+    502: 'error.badAiAnswer',
+    503: 'error.aiUnavailable',
 };
 
-export const messageForStatus = (status: number): string =>
-  MESSAGE_FOR_STATUS[status] ?? 'Serwer analizy zwrócił błąd. Spróbuj ponownie.';
+export const messageIdForStatus = (status: number): MessageId =>
+    MESSAGE_ID_FOR_STATUS[status] ?? 'error.server';

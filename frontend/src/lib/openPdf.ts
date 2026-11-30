@@ -8,11 +8,9 @@ import { UserFacingError } from './userFacingError';
 GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 export const openPdf = async (file: File): Promise<PDFDocumentProxy> => {
-  try {
-    return await getDocument({ data: await file.arrayBuffer() }).promise;
-  } catch {
-    throw new UserFacingError(
-      'Nie udało się otworzyć PDF. Plik może być uszkodzony lub zaszyfrowany.',
-    );
-  }
+    try {
+        return await getDocument({ data: await file.arrayBuffer() }).promise;
+    } catch {
+        throw new UserFacingError('error.cannotOpenPdf');
+    }
 };

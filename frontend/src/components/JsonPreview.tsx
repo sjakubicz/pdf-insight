@@ -1,25 +1,50 @@
 // Podgląd danych JSON i przycisk pobrania pliku .json (F-05).
+import { Button, Code, DownloadTrigger, Stack } from '@chakra-ui/react';
 import type { FC } from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
 import type { Analysis } from '../lib/analysisSchema';
-import { downloadJson, toJsonFileName } from '../lib/downloadJson';
+import { toJsonFileName } from '../lib/jsonFileName';
 import { ResultSection } from './ResultSection';
 
 interface JsonPreviewProps {
-  analysis: Analysis;
+    analysis: Analysis;
 }
 
 export const JsonPreview: FC<JsonPreviewProps> = ({ analysis }) => {
-  const jsonFileName = toJsonFileName(analysis.document.fileName);
+    const intl = useIntl();
+    const fileName = toJsonFileName(analysis.document.fileName);
+    const json = JSON.stringify(analysis, null, 2);
 
-  return (
-    <ResultSection title="Dane JSON">
-      <button type="button" className="button" onClick={() => downloadJson(analysis, jsonFileName)}>
-        Pobierz {jsonFileName}
-      </button>
-      {/* tabIndex=0: podgląd da się przewijać klawiaturą. */}
-      <pre className="json-preview" tabIndex={0} aria-label="Podgląd danych JSON">
-        {JSON.stringify(analysis, null, 2)}
-      </pre>
-    </ResultSection>
-  );
+    return (
+        <ResultSection titleId="result.json">
+            <Stack gap="4" align="start">
+                {/* DownloadTrigger zapisuje tekst JSON jako plik na dysku użytkownika. */}
+                <DownloadTrigger
+                    asChild
+                    data={json}
+                    fileName={fileName}
+                    mimeType="application/json"
+                >
+                    <Button>
+                        <FormattedMessage id="result.download" />
+                    </Button>
+                </DownloadTrigger>
+                {/* tabIndex=0: podgląd da się przewijać klawiaturą. */}
+                <Code
+                    as="pre"
+                    display="block"
+                    width="full"
+                    maxHeight="sm"
+                    overflow="auto"
+                    padding="4"
+                    whiteSpace="pre-wrap"
+                    wordBreak="break-word"
+                    tabIndex={0}
+                    aria-label={intl.formatMessage({ id: 'result.jsonPreview' })}
+                >
+                    {json}
+                </Code>
+            </Stack>
+        </ResultSection>
+    );
 };

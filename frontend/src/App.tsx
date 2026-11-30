@@ -1,45 +1,20 @@
-// Główny komponent: pokazuje jeden z 4 stanów aplikacji (pusty, ładowanie, błąd, wynik).
-import type { FC } from 'react';
-import { AnalysisView } from './components/AnalysisView';
-import { AppHeader } from './components/AppHeader';
-import { ErrorState } from './components/ErrorState';
-import { FileDropzone } from './components/FileDropzone';
-import { LoadingState } from './components/LoadingState';
-import { PrivacyNotice } from './components/PrivacyNotice';
-import { useDocumentAnalysis } from './lib/useDocumentAnalysis';
-
-// Zwraca akcję "spróbuj ponownie" dla pliku albo null, gdy nie ma czego ponawiać.
-const retryActionFor = (file: File | null, analyze: (file: File) => void) =>
-  file ? () => analyze(file) : null;
+// Główny komponent: trzyma wybrany język strony i podaje tłumaczenia (react-intl).
+import { useEffect, useState, type FC } from 'react';
+import { IntlProvider } from 'react-intl';
+import { AnalysisPage } from './components/AnalysisPage';
+import { detectInitialLocale, MESSAGES, type Locale } from './i18n/locales';
 
 export const App: FC = () => {
-  const { state, analyzeFile, startOver } = useDocumentAnalysis();
+    const [locale, setLocale] = useState<Locale>(detectInitialLocale);
 
-  // "void" = świadomie nie czekamy tu na wynik; hook sam zmieni stan aplikacji.
-  const analyzeFileInBackground = (file: File): void => {
-    void analyzeFile(file);
-  };
+    // Atrybut lang na <html> mówi przeglądarce i czytnikom ekranu, w jakim języku jest strona.
+    useEffect(() => {
+        document.documentElement.lang = locale;
+    }, [locale]);
 
-  return (
-    <div className="app">
-      <AppHeader />
-      <main>
-        {state.status === 'empty' && <FileDropzone onFileSelected={analyzeFileInBackground} />}
-        {state.status === 'loading' && <LoadingState step={state.step} />}
-        {state.status === 'error' && (
-          <ErrorState
-            message={state.message}
-            onRetry={retryActionFor(state.fileToRetry, analyzeFileInBackground)}
-            onChooseAnotherFile={startOver}
-          />
-        )}
-        {state.status === 'success' && (
-          <AnalysisView analysis={state.analysis} onAnalyzeAnother={startOver} />
-        )}
-      </main>
-      <footer>
-        <PrivacyNotice />
-      </footer>
-    </div>
-  );
+    return (
+        <IntlProvider locale={locale} messages={MESSAGES[locale]} defaultLocale="pl">
+            <AnalysisPage locale={locale} onLocaleChange={setLocale} />
+        </IntlProvider>
+    );
 };
