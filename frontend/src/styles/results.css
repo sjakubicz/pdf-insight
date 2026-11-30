@@ -1,0 +1,33 @@
+/* Wyniki analizy: karty jedna pod drugą + siatka szczegółów. */
+.results {
+  display: grid;
+  gap: 1rem;
+}
+
+/* min-width: 0 pozwala kartom się zwężać - inaczej długi JSON rozpycha stronę. */
+.results > *,
+.results-grid > * {
+  min-width: 0;
+}
+
+.results > .button {
+  justify-self: start;
+}
+
+/* Siatka: tyle kolumn, ile się zmieści (min. 240px), na telefonie jedna. */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.result-section h2 {
+  font-size: 1rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.result-section p {
+  margin: 0;
+}

@@ -1,0 +1,10 @@
+/* Zbiera wszystkie pliki stylów w jednym miejscu (importowany w main.tsx). */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './buttons.css';
+@import './dropzone.css';
+@import './states.css';
+@import './results.css';
+@import './lists.css';
+@import './document.css';
