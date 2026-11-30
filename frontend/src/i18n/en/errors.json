@@ -6,7 +6,7 @@
     "error.emptyFile": "The file is empty.",
     "error.tooBig": "The file is larger than 10 MB. Choose a smaller file.",
     "error.cannotOpenPdf": "The PDF could not be opened. The file may be damaged or encrypted.",
-    "error.noTextLayer": "This PDF contains no text (it is probably a scan). Upload a PDF with text.",
+    "error.noTextLayer": "No text could be read from this PDF, even as a scan. Upload a more legible file.",
     "error.network": "No connection to the analysis server. Check your internet and try again.",
     "error.tooLarge": "The document is too large to analyze.",
     "error.rejected": "The server did not accept the document content.",

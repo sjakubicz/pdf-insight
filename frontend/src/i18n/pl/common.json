@@ -7,6 +7,7 @@
     "upload.title": "Przeciągnij tutaj plik PDF",
     "upload.hint": "albo kliknij, aby wybrać plik z dysku · maks. 10 MB",
     "loading.readingPdf": "Odczytuję tekst z PDF…",
+    "loading.readingScan": "To skan – odczytuję tekst z obrazów stron (OCR)…",
     "loading.analyzing": "Analizuję dokument z pomocą AI…",
     "result.summary": "Podsumowanie",
     "result.keyPoints": "Najważniejsze punkty",
@@ -20,6 +21,7 @@
     "result.download": "Pobierz plik JSON",
     "result.analyzeAnother": "Analizuj inny plik",
     "result.notInDocument": "Brak w dokumencie",
+    "result.partial": "Przeanalizowano tylko część dokumentu: jest bardzo długi albo darmowy limit AI był chwilowo wyczerpany.",
     "document.untitled": "Dokument bez tytułu",
     "document.type": "Typ: {type}",
     "document.language": "Język: {language}",
@@ -31,5 +33,7 @@
     "documentType.oferta": "oferta",
     "documentType.raport": "raport",
     "documentType.inne": "inne",
-    "privacy.notice": "<b>Prywatność:</b> PDF jest odczytywany w Twojej przeglądarce, ale wyodrębniony tekst trafia do zewnętrznego API AI (Groq) w celu analizy. Nie wgrywaj dokumentów poufnych."
+    "privacy.notice": "<b>Prywatność:</b> PDF jest odczytywany w Twojej przeglądarce, ale wyodrębniony tekst (a przy skanie obrazy pierwszych stron) trafia do zewnętrznego API AI (Groq) w celu analizy. Ostatnie wyniki zapisują się tylko w tej przeglądarce. Nie wgrywaj dokumentów poufnych.",
+    "history.title": "Ostatnie analizy",
+    "history.clear": "Wyczyść historię"
 }

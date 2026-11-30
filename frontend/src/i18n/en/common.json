@@ -7,6 +7,7 @@
     "upload.title": "Drag a PDF file here",
     "upload.hint": "or click to choose a file from your disk · max 10 MB",
     "loading.readingPdf": "Reading text from the PDF…",
+    "loading.readingScan": "This is a scan – reading text from page images (OCR)…",
     "loading.analyzing": "Analyzing the document with AI…",
     "result.summary": "Summary",
     "result.keyPoints": "Key points",
@@ -20,6 +21,7 @@
     "result.download": "Download JSON file",
     "result.analyzeAnother": "Analyze another file",
     "result.notInDocument": "Not in the document",
+    "result.partial": "Only part of the document was analyzed: it is very long or the free AI limit was temporarily used up.",
     "document.untitled": "Untitled document",
     "document.type": "Type: {type}",
     "document.language": "Language: {language}",
@@ -31,5 +33,7 @@
     "documentType.oferta": "offer",
     "documentType.raport": "report",
     "documentType.inne": "other",
-    "privacy.notice": "<b>Privacy:</b> the PDF is read in your browser, but the extracted text is sent to an external AI API (Groq) for analysis. Do not upload confidential documents."
+    "privacy.notice": "<b>Privacy:</b> the PDF is read in your browser, but the extracted text (or, for a scan, images of the first pages) is sent to an external AI API (Groq) for analysis. Recent results are saved only in this browser. Do not upload confidential documents.",
+    "history.title": "Recent analyses",
+    "history.clear": "Clear history"
 }

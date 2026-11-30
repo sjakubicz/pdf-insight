@@ -16,6 +16,8 @@ export const analysisSchema = z.object({
         type: z.enum(DOCUMENT_TYPES),
         title: z.string().nullable(),
         date: isoDate.nullable(),
+        // Nasze dodatkowe pole: true = przeanalizowano tylko część dokumentu.
+        partialAnalysis: z.boolean().optional(),
     }),
     summary: z.string().min(1),
     keyPoints: z.array(z.string()).min(3).max(7),

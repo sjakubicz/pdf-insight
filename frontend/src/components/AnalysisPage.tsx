@@ -6,7 +6,7 @@ import { useDocumentAnalysis } from '../lib/useDocumentAnalysis';
 import { AnalysisView } from './AnalysisView';
 import { AppHeader } from './AppHeader';
 import { ErrorState } from './ErrorState';
-import { FileDropzone } from './FileDropzone';
+import { EmptyState } from './EmptyState';
 import { LoadingState } from './LoadingState';
 import { PrivacyNotice } from './PrivacyNotice';
 
@@ -16,14 +16,19 @@ interface AnalysisPageProps {
 }
 
 export const AnalysisPage: FC<AnalysisPageProps> = ({ locale, onLocaleChange }) => {
-    const { state, analyzeFile, startOver } = useDocumentAnalysis();
+    const { state, analyzeFile, showSavedAnalysis, startOver } = useDocumentAnalysis();
 
     return (
         <Container maxW="4xl" py="8">
             <Stack gap="6">
                 <AppHeader locale={locale} onLocaleChange={onLocaleChange} />
                 <main>
-                    {state.status === 'empty' && <FileDropzone onFileSelected={analyzeFile} />}
+                    {state.status === 'empty' && (
+                        <EmptyState
+                            onFileSelected={analyzeFile}
+                            onOpenSavedAnalysis={showSavedAnalysis}
+                        />
+                    )}
                     {state.status === 'loading' && <LoadingState stepId={state.stepId} />}
                     {state.status === 'error' && (
                         <ErrorState

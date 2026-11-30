@@ -1,5 +1,5 @@
 // Widok wyniku analizy (F-05): wszystkie sekcje jedna pod drugą.
-import { Button, Stack, Text } from '@chakra-ui/react';
+import { Alert, Button, Stack, Text } from '@chakra-ui/react';
 import type { FC } from 'react';
 import { FormattedMessage } from 'react-intl';
 import type { Analysis } from '../lib/analysisSchema';
@@ -17,6 +17,14 @@ interface AnalysisViewProps {
 export const AnalysisView: FC<AnalysisViewProps> = ({ analysis, onAnalyzeAnother }) => (
     <Stack gap="4">
         <DocumentHeader document={analysis.document} />
+        {analysis.document.partialAnalysis && (
+            <Alert.Root status="warning">
+                <Alert.Indicator />
+                <Alert.Title>
+                    <FormattedMessage id="result.partial" />
+                </Alert.Title>
+            </Alert.Root>
+        )}
         <ResultSection titleId="result.summary">
             <Text>{analysis.summary}</Text>
         </ResultSection>

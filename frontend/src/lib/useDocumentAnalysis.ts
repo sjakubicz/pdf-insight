@@ -1,9 +1,10 @@
-// Hook React z całym przepływem: sprawdź plik -> odczytaj tekst -> analiza AI -> wynik.
+// Hook React ze stanem strony: pusty -> ładowanie -> wynik albo błąd.
 import { useState } from 'react';
-import { analyzeDocument } from '../api/analyzeDocument';
 import type { MessageId } from '../i18n/locales';
+import { analysisSaved } from '../store/historySlice';
+import { useAppDispatch } from '../store/store';
 import type { Analysis } from './analysisSchema';
-import { extractPdfText } from './extractPdfText';
+import { analyzePdfFile } from './analyzePdfFile';
 import { findPdfFileProblem } from './findPdfFileProblem';
 import { toUserMessageId } from './userFacingError';
 
@@ -17,6 +18,9 @@ export type AnalysisState =
 
 export const useDocumentAnalysis = () => {
     const [state, setState] = useState<AnalysisState>({ status: 'empty' });
+    const dispatch = useAppDispatch();
+
+    const showStep = (stepId: MessageId): void => setState({ status: 'loading', stepId });
 
     const analyzeFile = async (file: File): Promise<void> => {
         const fileProblem = findPdfFileProblem(file);
@@ -25,19 +29,20 @@ export const useDocumentAnalysis = () => {
             return;
         }
         try {
-            setState({ status: 'loading', stepId: 'loading.readingPdf' });
-            const pdf = await extractPdfText(file);
-            setState({ status: 'loading', stepId: 'loading.analyzing' });
-            const analysis = await analyzeDocument({ fileName: file.name, ...pdf });
+            const analysis = await analyzePdfFile(file, showStep);
             setState({ status: 'success', analysis });
+            dispatch(analysisSaved(analysis));
         } catch (error) {
             const messageId = toUserMessageId(error);
             setState({ status: 'error', messageId, fileToRetry: file });
         }
     };
 
+    // Wynik z historii jest już sprawdzony schematem, więc pokazujemy go od razu.
+    const showSavedAnalysis = (analysis: Analysis): void =>
+        setState({ status: 'success', analysis });
     // Powrót do stanu pustego, czyli do wyboru nowego pliku.
     const startOver = (): void => setState({ status: 'empty' });
 
-    return { state, analyzeFile, startOver };
+    return { state, analyzeFile, showSavedAnalysis, startOver };
 };

@@ -6,7 +6,7 @@
     "error.emptyFile": "Plik jest pusty.",
     "error.tooBig": "Plik jest większy niż 10 MB. Wybierz mniejszy plik.",
     "error.cannotOpenPdf": "Nie udało się otworzyć PDF. Plik może być uszkodzony lub zaszyfrowany.",
-    "error.noTextLayer": "Ten PDF nie zawiera tekstu (to prawdopodobnie skan). Wgraj PDF z tekstem.",
+    "error.noTextLayer": "Nie udało się odczytać tekstu z tego PDF, także jako skanu. Wgraj czytelniejszy plik.",
     "error.network": "Brak połączenia z serwerem analizy. Sprawdź internet i spróbuj ponownie.",
     "error.tooLarge": "Dokument jest za duży do analizy.",
     "error.rejected": "Serwer nie przyjął treści dokumentu.",
